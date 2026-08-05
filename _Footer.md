@@ -1,1 +1,1 @@
-_Written by gachi-gacha_
+_written by gachi-gacha_
