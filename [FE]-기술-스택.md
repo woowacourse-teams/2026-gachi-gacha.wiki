@@ -7,5 +7,4 @@
 | **Loader** | ts-loader |
 | **Lint** | ESLint (최소 규칙) |
 | **Format** | Prettier |
-| **Map** | Leaflet.js (자체 호스팅 타일 서버 연동) |
 | **CI** | GitHub Actions |
