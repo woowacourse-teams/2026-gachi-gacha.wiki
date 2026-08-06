@@ -72,3 +72,20 @@ Tomcat started on port 8080
 - JDBC URL: 애플리케이션 실행 로그의 `Database available at` 항목 확인
 
 H2 데이터베이스는 애플리케이션을 실행할 때 생성되고, 애플리케이션을 종료하면 데이터가 초기화됩니다.
+
+## 실행 확인 결과
+
+JDK 21과 Gradle Wrapper 9.5.1 환경에서 위의 가이드대로 했을때 빌드·테스트·애플리케이션 실행을 확인할 수 있습니다. 
+
+### 빌드 및 테스트
+
+- `./gradlew clean build`: 성공 ✅ 
+- `./gradlew test --rerun-tasks`: 성공 ✅ 
+- 테스트 실패: 0개 ✅ 
+
+
+<img width="847" height="754" alt="image" src="https://github.com/user-attachments/assets/ff78d434-6996-469c-a452-ca0ce1e03927" />
+
+### 애플리케이션 실행 
+
+<img width="847" height="91" alt="image" src="https://github.com/user-attachments/assets/60873d43-5d64-438a-96ce-6b155267ad5b" />
