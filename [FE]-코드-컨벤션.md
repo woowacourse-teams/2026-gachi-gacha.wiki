@@ -1,1 +1,3 @@
-.
+- **Lint**: ESLint 최소 규칙만 적용 (Airbnb 등 확장 설정은 미적용)
+- **Format**: Prettier로 코드 스타일 통일
+- **TypeScript**: strict 모드 적용
