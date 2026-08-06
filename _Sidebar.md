@@ -1,19 +1,19 @@
 ## 🪎 가치가챠
-- 서비스 소개
-- 기능 리스트
-- 인터뷰 with 가치가챠팀
+- [서비스 소개](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki)
+- [기능 리스트]()
+- [인터뷰 with 가치가챠팀]()
 
 ## 📍 공통
-- [공통] 팀 그라운드 룰
-- [공통] 깃 컨벤션
-- [공통] 코드 리뷰 프로세스
+- [[공통] 팀 그라운드 룰](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%ED%8C%80-%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
+- [[공통] 깃 컨벤션](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-Git-%EC%BB%A8%EB%B2%A4%EC%85%98)
+- [[공통] 코드 리뷰 프로세스](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EC%BD%94%EB%93%9C-%EB%A6%AC%EB%B7%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4)
 
 ## 🎨 Frontend
-- [FE] 기술 스택
-- [FE] 코드 컨벤션
-- [FE] 개발 환경
+- [[FE] 기술 스택](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
+- [[FE] 코드 컨벤션](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BFE%5D-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
+- [[FE] 개발 환경](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BFE%5D-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD)
 
 ## ⚙️ Backend
-- [BE] 기술 스택
-- [BE] 코드 컨벤션
-- [BE] 개발 환경
+- [[BE] 기술 스택](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
+- [[BE] 코드 컨벤션](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
+- [[BE] 개발 환경](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD)
