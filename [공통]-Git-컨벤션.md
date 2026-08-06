@@ -1,14 +1,14 @@
 ## 브랜치 전략
-- `main` / `feature` 브랜치 구조를 기본으로 하되, **포지션별로 별도의 dev 브랜치**를 둡니다.
+- `main` / `feature` 브랜치 구조를 기본으로 하되, **포지션별로 별도의 dev 브랜치**를 둔다.
   - `backend-dev`
   - `frontend-dev`
-- 각 포지션의 작업 브랜치는 해당 포지션의 dev 브랜치를 기준으로 생성하고, PR도 **해당 포지션의 dev 브랜치**를 대상으로 올립니다.
+- 각 포지션의 작업 브랜치는 해당 포지션의 dev 브랜치를 기준으로 생성하고, PR도 **해당 포지션의 dev 브랜치**를 대상으로 올린다.
   - 예: 백엔드 작업은 `backend-dev`에서 분기해 `backend-dev`로 PR
 - 브랜치명: `타입/이슈번호-요약` (예: `feature/1-map`)
   - 브랜치명에 이슈 번호를 꼭 포함해, 브랜치 목록만 봐도 내용을 알 수 있게 함
 
 ## 커밋 메시지
-[AngularJS Git Commit Message Conventions](https://docs.google.com/document/d/1QrDFcIiPjSLDn3EL15IJygNPiHORgU1_OOAqWjiDU5Y/edit?tab=t.0#heading=h.uyo6cb12dt6w) 기반으로 작성합니다.
+[AngularJS Git Commit Message Conventions](https://docs.google.com/document/d/1QrDFcIiPjSLDn3EL15IJygNPiHORgU1_OOAqWjiDU5Y/edit?tab=t.0#heading=h.uyo6cb12dt6w) 기반으로 작성한다.
  
 - subject: `feat`/`fix`/`docs` 등 타입은 원문 그대로 작성
 - scope / body / title: 한글로 가독성 좋게 작성
