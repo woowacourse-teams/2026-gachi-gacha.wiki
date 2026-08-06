@@ -1,19 +1,37 @@
-## 1. 도구로 자동화할 것
+## 1. Prettier
 
-- ESLint 규칙셋 (airbnb, 우테코 컨벤션 등 베이스 선택)
-- Prettier 설정
-    - 세미콜론
-    - 따옴표 : 1개
-    - 들여쓰기 : space 2번
-- import 순서 정렬
-    
-    1. 일반적인 라이브러리
-    
-    2. 서드파티
-    
-    3. 절대경로
-    
-    4. 상대경로
+| 항목 | 기준 |
+| --- | --- |
+| 세미콜론 | 사용 |
+| 따옴표 | 작은따옴표 |
+| 들여쓰기 | 스페이스 2칸 |
+| 탭 문자 | 사용하지 않음 |
+
+### import 순서
+
+다음 순서로 import문을 정렬합니다.
+
+1. Node.js 내장 모듈
+2. React 및 React DOM
+3. 외부 패키지
+4. `@/` 절대경로
+5. 상대경로
+
+예시:
+
+```ts
+import path from 'node:path';
+
+import { useEffect } from 'react';
+import { http } from 'msw';
+
+import { Button } from '@/components/Button';
+
+import { handlers } from './handlers';
+```
+
+각 그룹 안에서는 대소문자를 구분하지 않고 알파벳 오름차순으로 정렬합니다.
+
 
 ## 2. 네이밍
 
