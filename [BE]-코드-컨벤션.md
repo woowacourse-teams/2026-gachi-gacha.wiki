@@ -107,7 +107,7 @@ void testMethod() {
 - 통일성을 위해
 
 ## 5. Domain
-**equals & hashCode**
+**equals & hashCode** - 필요 시 사용한다.
 - domain 및 entity에서 모두 재정의한다.
 - equals 시 id만 비교한다.
 - equals 재정의 시 `instanceof`로 구현한다.
