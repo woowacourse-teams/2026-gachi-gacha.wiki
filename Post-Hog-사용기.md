@@ -23,13 +23,13 @@
 
 ## 2. 붙이자마자 얻는 것
 
-<img width="1437" height="778" alt="image" src="https://github.com/user-attachments/assets/a186cc93-9a5f-4af1-b0fb-425440e69cbc" />
+<img width="1440" height="700" alt="image" src="https://github.com/user-attachments/assets/a186cc93-9a5f-4af1-b0fb-425440e69cbc" />
 
 세션 리플레이가 바로 동작한다. 사용자의 화면 조작이 영상처럼 재생되는데, 아무 조작이 없는 구간은 `skipping`이라고 표시하면서 자동으로 건너뛴다.
 
 기본 대시보드에도 방문자 수 같은 지표가 쌓이기 시작한다.
 
-<img width="1440" height="817" alt="image" src="https://github.com/user-attachments/assets/4720fe90-7252-422c-b4a7-78c788311a73" />
+<img width="1440" height="700" alt="image" src="https://github.com/user-attachments/assets/4720fe90-7252-422c-b4a7-78c788311a73" />
 
 
 다만 이건 어디까지나 **표면적으로 보여지는 데이터**다. "어느 매장이 인기 있나" 같은 건 여기에 없다.
@@ -40,7 +40,7 @@
 
 코드를 건드리지 않고 클릭 수를 확인하는 방법이 있다고 해서 툴바를 켜보기로 했다.
 
-<img width="1440" height="780" alt="image" src="https://github.com/user-attachments/assets/2e2baf19-ebfe-404e-b0f2-b99dca7f511a" />
+<img width="1440" height="700" alt="image" src="https://github.com/user-attachments/assets/2e2baf19-ebfe-404e-b0f2-b99dca7f511a" />
 
 
 Settings의 Web analytics 항목에서 접속 중인 주소를 authorized URL로 등록하면 `Launch` 버튼이 생긴다.
