@@ -177,7 +177,7 @@ flowchart LR
 
 ### 한 기능의 `개발 → 커밋/푸시 → 운영`에 반영되기까지의 흐름
 
-<img width="1738" height="987" alt="image" src="https://github.com/user-attachments/assets/4e9f630e-887f-4af0-9018-665010dba415" />
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/4e9f630e-887f-4af0-9018-665010dba415" />
 
 
 ## CI의 상세 흐름
@@ -298,7 +298,7 @@ gachi-gacha-backend-prod
 배포 그룹은 EC2의 `Name` 태그로 대상 서버를 구분한다.
 
 <h3>CodeDeploy의 생명주기</h3>
-<img width="639" height="1672" alt="diagram" src="https://github.com/user-attachments/assets/0fa5c3c6-a056-4217-8c8b-3a45fe1b99aa" />
+<img width="400" height="1200" alt="diagram" src="https://github.com/user-attachments/assets/0fa5c3c6-a056-4217-8c8b-3a45fe1b99aa" />
 
 
 파일 | 역할
