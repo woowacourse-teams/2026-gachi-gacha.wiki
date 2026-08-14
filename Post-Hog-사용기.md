@@ -106,15 +106,15 @@ Emotion을 쓰고 있어서 클래스명이 `css-pyj9cn` 같은 해시로 나오
 
 저장한 뒤 **버튼을 몇 번 클릭해주고**
 
-<img width="1440" height="778" alt="image" src="https://github.com/user-attachments/assets/3a2d7eb3-bc46-4e66-a500-7f79b2afe012" />
+<img width="1440" height="500" alt="image" src="https://github.com/user-attachments/assets/3a2d7eb3-bc46-4e66-a500-7f79b2afe012" />
 
 Product analytics 탭에서 New로 인사이트를 만든다.
 
-<img width="1440" height="780" alt="image" src="https://github.com/user-attachments/assets/d64933f8-92b5-4450-baa6-fc88a6787178" />
+<img width="1440" height="500" alt="image" src="https://github.com/user-attachments/assets/d64933f8-92b5-4450-baa6-fc88a6787178" />
 
 이벤트 선택 드롭다운에 `actions: 1`이 보인다. 그것을 클릭하면
 
-<img width="1440" height="784" alt="image" src="https://github.com/user-attachments/assets/060a0fa7-335b-433f-92df-09ae845320f5" />
+<img width="1440" height="500" alt="image" src="https://github.com/user-attachments/assets/060a0fa7-335b-433f-92df-09ae845320f5" />
 
 이런 식으로 통계를 볼 수 있다.
 
