@@ -177,7 +177,8 @@ flowchart LR
 
 ### 한 기능의 `개발 → 커밋/푸시 → 운영`에 반영되기까지의 흐름
 
-!image.png
+<img width="1738" height="987" alt="image" src="https://github.com/user-attachments/assets/4e9f630e-887f-4af0-9018-665010dba415" />
+
 
 ## CI의 상세 흐름
 
@@ -297,15 +298,8 @@ gachi-gacha-backend-prod
 배포 그룹은 EC2의 `Name` 태그로 대상 서버를 구분한다.
 
 <h3>CodeDeploy의 생명주기</h3>
-<pre><code class="language-mermaid">flowchart TD
-    A[&quot;ApplicationStop&lt;br/&gt;기존 애플리케이션 중지&quot;] --&gt;
-    B[&quot;DownloadBundle&lt;br/&gt;Artifact 다운로드&quot;] --&gt;
-    C[&quot;BeforeInstall&lt;br/&gt;배포 디렉터리 준비&quot;] --&gt;
-    D[&quot;Install&lt;br/&gt;파일 복사&quot;] --&gt;
-    E[&quot;AfterInstall&lt;br/&gt;릴리스 배치 및 current 변경&quot;] --&gt;
-    F[&quot;ApplicationStart&lt;br/&gt;systemd로 실행&quot;] --&gt;
-    G[&quot;ValidateService&lt;br/&gt;API Health Check&quot;]
-</code></pre>
+<img width="639" height="1672" alt="diagram" src="https://github.com/user-attachments/assets/0fa5c3c6-a056-4217-8c8b-3a45fe1b99aa" />
+
 
 파일 | 역할
 -- | --
@@ -314,6 +308,62 @@ prepare.sh | staging 및 release 디렉터리를 준비
 install.sh | JAR를 릴리스 디렉터리에 배치하고 current 링크 변경
 start.sh | systemd 서비스를 시작
 validate.sh | 프로세스와 API 응답 확인
+
+<h2>검토한 대안</h2>
+
+방식 | 장점 | 단점
+-- | -- | --
+로컬 수동 배포 | 단순하고 초기 설정이 적음 | 담당자 의존, 실수 가능성, 이력 부족
+GitHub Actions에서 SSH 배포 | YAML 구성이 비교적 단순 | SSH 키 관리, 서버 접근 권한 필요
+애플리케이션 EC2에 Jenkins 설치 | 높은 유연성 | Jenkins 운영 부담, 빌드와 실행 자원 경합
+EC2 Self-hosted Runner | GitHub Actions와 통합이 쉬움 | 빌드가 애플리케이션 서버 자원을 사용
+CodePipeline·CodeDeploy | 빌드와 실행 분리, 배포 이력과 단계 제공 | 초기 AWS 설정이 복잡하고 서비스 학습 필요
+
+
+<h2>최종적으로 CodeDeploy + S3 + CodePipeline 선택의 이유</h2>
+<blockquote>
+<p>제공된 AWS IAM Role과 CodeDeploy 환경을 활용할 수 있었고, GitHub Actions에서 EC2로 직접 SSH 접속하지 않아도 됐다. 또한 빌드는 AWS 관리형 환경에서 수행하고 EC2는 완성된 JAR 실행만 담당하게 하여 소형 인스턴스의 자원 경합을 줄일 수 있다고 판단했다.</p>
+</blockquote>
+<!-- notionvc: c4876285-1d3e-4a54-9c41-7bcfc8a29eca -->
+
+<h2>적용 결과</h2>
+<hr>
+<h3>관찰한 사실</h3>
+<ul>
+<li>
+<p>개발 파이프라인의 Source, Build, Deploy 단계가 모두 성공했다.</p>
+<p><img src="attachment:6cc9f876-9377-49fc-a58b-01988ab7a227:image.png" alt="image.png"></p>
+</li>
+<li>
+<p>운영 파이프라인의 Source, Build, Deploy 단계가 모두 성공했다.</p>
+<p><img src="attachment:bbb9fdef-61ef-4d10-9a91-7e1bd667ab8b:image.png" alt="image.png"></p>
+</li>
+<li>
+<p>CodeDeploy의 모든 Lifecycle Hook이 성공했다.</p>
+</li>
+<li>
+<p>EC2의 <code>current</code> 링크가 새로운 Deployment ID 디렉터리를 가리켰다.</p>
+</li>
+<li>
+<p>systemd 서비스가 <code>active</code> 상태였다.</p>
+</li>
+<li>
+<p>외부 환경에서 개발·운영 API가 HTTP 200을 반환했다.</p>
+</li>
+<li>
+<p>강제로 Java 프로세스를 종료해도 systemd가 새로운 프로세스를 실행했다.</p>
+</li>
+</ul>
+<h3>적용 전후</h3>
+
+구분 | 적용 전 | 적용 후
+-- | -- | --
+빌드 | 담당자 로컬 | AWS 관리형 환경
+파일 전달 | SCP 등 수동 전달 | Pipeline Artifact
+서버 재시작 | 수동 명령 | CodeDeploy 스크립트
+상태 확인 | 담당자가 직접 확인 | ValidateService 자동 검증
+배포 이력 | 별도 기록 필요 | CodePipeline·CodeDeploy 기록
+재현성 | 담당자 지식에 의존 | 동일 단계와 스크립트 반복
 
 <p><strong>배운 점</strong></p>
 <ul>
