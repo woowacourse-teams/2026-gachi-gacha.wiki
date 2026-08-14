@@ -86,7 +86,7 @@ Settings의 Web analytics 항목에서 접속 중인 주소를 authorized URL로
 
 ## 4. 코드 없이 버튼 클릭 수 세기
 
-<img width="1438" height="778" alt="image" src="https://github.com/user-attachments/assets/0872be7a-cca9-42e8-8e55-b325ff83a6ac" />
+<img width="1440" height="500" alt="image" src="https://github.com/user-attachments/assets/0872be7a-cca9-42e8-8e55-b325ff83a6ac" />
 
 Actions 기능으로 액션을 추가할 수 있다. 개발자 도구를 켜두고 대상 요소를 확인하면 편하다.
 
