@@ -103,6 +103,7 @@
 </ul>
 </li>
 </ul>
+
 <h2>⭐️ 인프라 구조</h2>
 <hr>
 
@@ -111,6 +112,208 @@
 개발 | ec2-gachi-gacha-be-dev | Amazon Linux 2023 ARM64 | t4g.micro | 8080
 운영 | ec2-gachi-gacha-be-prod | Amazon Linux 2023 ARM64 | t4g.micro | 8080
 
+> **공통 설정**
+> 
+> - Java 21 Corretto
+> - IAM Instance Role: `ec2-project`
+> - CodeDeploy Agent 실행
+> - systemd 서비스: `gachigacha-backend`
+> - 환경변수 파일: `/etc/gachi-gacha/backend.env`
+> - 배포 경로: `/opt/gachi-gacha/backend`
+> - 애플리케이션 컨텍스트 경로: `/api/v1`
+
+### **서버 내부 구조**
+
+```yaml
+/etc/gachi-gacha/
+└── backend.env
+
+/opt/gachi-gacha/backend/
+├── releases/
+│   ├── 이전-deployment-id/
+│   └── 현재-deployment-id/
+│       └── app.jar
+└── **current**
+    └── app.jar
+
+/etc/systemd/system/
+└── gachigacha-backend.service
+```
+
+**`current`**는 **현재 서버가 실행할 버전을 알려주는 바로가기(심볼릭 링크)**이다 
+
+→ relesase에서 쌓여있는 여러 버전 중에 특정 파일을 바로 직접 실행하는 것이 아니라, 항상 **`current/app.jar`** 를 실행해 current가 가리키고 있는 releases 내부 파일을 실행한다
+
+⇒ 따라서, **새 버전을 배포했을 때 파일을 덮어쓰는게 아닌 current의 연결 대상만 바꾼다**
+
+## 📌 전체 CI/CD 흐름
+
+---
+
+### 인프라 구성도
+
+```mermaid
+flowchart LR
+    Developer["개발자"] --> GitHub["GitHub 저장소"]
+
+    GitHub --> Actions["GitHub Actions<br/>CI"]
+    GitHub --> DevPipeline["개발 CodePipeline<br/>backend-dev"]
+    GitHub --> ProdPipeline["운영 CodePipeline<br/>main"]
+
+    DevPipeline --> DevBuild["AWS 관리형 Build 작업"]
+    ProdPipeline --> ProdBuild["AWS 관리형 Build 작업"]
+
+    DevBuild --> S3["S3 Artifact Store"]
+    ProdBuild --> S3
+
+    S3 --> CodeDeploy["AWS CodeDeploy"]
+
+    CodeDeploy --> DevAgent["개발 EC2<br/>CodeDeploy Agent"]
+    CodeDeploy --> ProdAgent["운영 EC2<br/>CodeDeploy Agent"]
+
+    DevAgent --> DevSystemd["systemd<br/>Spring Boot"]
+    ProdAgent --> ProdSystemd["systemd<br/>Spring Boot"]
+```
+
+### 한 기능의 `개발 → 커밋/푸시 → 운영`에 반영되기까지의 흐름
+
+!image.png
+
+## CI의 상세 흐름
+
+---
+
+### 실행 조건
+
+```
+feature/* → backend-dev PR
+backend-dev → main PR
+backend-dev 또는 main에 백엔드 변경 반영
+```
+
+### 수행 작업
+
+```
+GitHub Actions Runner 생성
+→ 저장소 Checkout
+→ Java 21 설정
+→ Gradle 의존성 캐시
+→ ./gradlew build
+→ 테스트 및 빌드 결과 표시
+```
+
+### CI의 책임 범위
+
+CI는 서버에 배포하지 않는다.
+
+```
+CI 책임
+├── 컴파일 확인
+├── 테스트 확인
+├── JAR 생성 가능 여부 확인
+└── PR 병합 가능 여부 판단
+
+CD 책임
+├── 배포할 코드 확보
+├── JAR 생성
+├── Artifact 구성
+├── EC2 배포
+└── 실행 및 Health Check
+```
+
+같은 `Gradle build`가 CI와 CD에서 실행되더라도 목적이 다르다.
+
+- CI: 변경 사항을 병합해도 되는지 검증
+- CD: 실제 서버에 전달할 배포 결과물 생성
+
+## CD 상세 흐름
+
+---
+
+### CodePipeline의 역할
+
+CodePipeline이 직접 빌드하거나 서버를 실행하는 것은 아니다. 다음 단계의 실행 순서를 관리한다.
+
+```
+Source
+→ Build
+→ Deploy
+```
+
+### Source 단계
+
+- 개발 파이프라인: `backend-dev`
+- 운영 파이프라인: `main`
+- 소스 공급자: GitHub OAuth 연동
+- 해당 브랜치의 최신 소스를 Artifact로 만든다.
+
+### Build 단계
+
+현재 구성은 별도의 CodeBuild 프로젝트가 아니라 CodePipeline의 관리형 `명령` 작업이다.
+
+Build 단계에서는 다음을 수행한다.
+
+```
+Java 21 준비
+→ backend 디렉터리 이동
+→ Gradle 빌드
+→ 실행 가능한 JAR 탐색
+→ app.jar로 이름 통일
+→ appspec.yml 복사
+→ 배포 스크립트 복사
+→ BuildArtifact 생성
+```
+
+빌드는 EC2가 아닌 AWS 관리형 컴퓨팅 환경에서 수행된다
+
+### S3의 역할
+
+S3는 서비스 이미지를 저장하는 버킷과 배포 Artifact 버킷을 구분한다.
+
+```
+techcourse-project-2026
+→ 서비스 이미지 등 일반 파일
+
+techcourse-project-2026-artifacts
+→ 파이프라인 단계 사이의 빌드 결과물
+```
+
+S3는 배포를 실행하지 않는다. 단계 사이의 결과물을 저장하고 전달한다.
+
+### Deploy 단계
+
+CodeDeploy가 다음 정보를 이용해 배포한다.
+
+```
+애플리케이션: gachi-gacha-backend
+
+개발 배포 그룹:
+gachi-gacha-backend-dev
+
+운영 배포 그룹:
+gachi-gacha-backend-prod
+```
+
+배포 그룹은 EC2의 `Name` 태그로 대상 서버를 구분한다.
+
+<h3>CodeDeploy의 생명주기</h3>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;ApplicationStop&lt;br/&gt;기존 애플리케이션 중지&quot;] --&gt;
+    B[&quot;DownloadBundle&lt;br/&gt;Artifact 다운로드&quot;] --&gt;
+    C[&quot;BeforeInstall&lt;br/&gt;배포 디렉터리 준비&quot;] --&gt;
+    D[&quot;Install&lt;br/&gt;파일 복사&quot;] --&gt;
+    E[&quot;AfterInstall&lt;br/&gt;릴리스 배치 및 current 변경&quot;] --&gt;
+    F[&quot;ApplicationStart&lt;br/&gt;systemd로 실행&quot;] --&gt;
+    G[&quot;ValidateService&lt;br/&gt;API Health Check&quot;]
+</code></pre>
+
+파일 | 역할
+-- | --
+stop.sh | 기존 systemd 서비스를 중지
+prepare.sh | staging 및 release 디렉터리를 준비
+install.sh | JAR를 릴리스 디렉터리에 배치하고 current 링크 변경
+start.sh | systemd 서비스를 시작
+validate.sh | 프로세스와 API 응답 확인
 
 <p><strong>배운 점</strong></p>
 <ul>
@@ -130,4 +333,4 @@
 <ul>
 <li>릴리스 디렉터리와 S3 아티팩트는 어느 주기로 정리하는 게 일반적인가?</li>
 </ul>
-<!-- notionvc: f5e1ed1e-9d1d-4cf8-89c7-b5c304d0eaa2 -->
+<!-- notionvc: 02348977-7600-46d0-ab5c-adfd7c423cef -->
