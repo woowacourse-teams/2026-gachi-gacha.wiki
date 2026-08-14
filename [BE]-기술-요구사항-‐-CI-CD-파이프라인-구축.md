@@ -298,7 +298,7 @@ gachi-gacha-backend-prod
 배포 그룹은 EC2의 `Name` 태그로 대상 서버를 구분한다.
 
 <h3>CodeDeploy의 생명주기</h3>
-<img width="200" height="1000" alt="diagram" src="https://github.com/user-attachments/assets/0fa5c3c6-a056-4217-8c8b-3a45fe1b99aa" />
+<img width="400" height="1000" alt="diagram" src="https://github.com/user-attachments/assets/0fa5c3c6-a056-4217-8c8b-3a45fe1b99aa" />
 
 
 파일 | 역할
