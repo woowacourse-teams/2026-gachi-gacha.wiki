@@ -62,7 +62,7 @@
 
 | DB | 인덱스 이름 | 비고 |
 |---|---|---|
-| PostgreSQL | GIST | `geography`/`geometry` 컬럼에 생성 |
+| PostgreSQL | GIST | R-tree 기반, `geography`/`geometry` 컬럼에 생성 |
 | MySQL | SPATIAL | R-tree 기반, InnoDB |
 | MongoDB | 2dsphere | GeoJSON 문서 전용 |
 
