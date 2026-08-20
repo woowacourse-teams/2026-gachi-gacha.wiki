@@ -20,3 +20,4 @@
 - [[BE] 코드 컨벤션](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [[BE] 개발 환경](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD)
 - [[BE] 기술 요구사항 1 - CI/CD 파이프라인 구축](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%E2%80%90-CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)
+- [[BE] 기술 요구사항 2 - DB 결정을 위한 벤치마킹 테스트 (feat. Ngrinder, k6)](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-2-%E2%80%90-DB-%EA%B2%B0%EC%A0%95%EC%9D%84-%EC%9C%84%ED%95%9C-%EB%B2%A4%EC%B9%98%EB%A7%88%ED%82%B9-%ED%85%8C%EC%8A%A4%ED%8A%B8-(feat.-Ngrinder,-K6))
