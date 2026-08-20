@@ -12,7 +12,7 @@
 → MongoDB (GeoJSON + 2dsphere)
 ```
 
-세 DB 모두 공간 데이터를 다룰 수 있다고 알려져 있지만, 다음이 불명확했다:
+세 DB 모두 공간 데이터를 다룰 수 있다고 알려져 있지만, 다음이 불명확했다.
 
 - 데이터 규모(100건 / 1만 건 / 100만 건)가 커질수록 세 DB의 성능이 어떻게 달라지는지
 - 공간 인덱스를 실제로 만들었을 때 정말 효과가 있는지, 얼마나 있는지
@@ -135,7 +135,7 @@ Docker Compose로 PostgreSQL·MySQL·MongoDB·nGrinder Controller/Agent 기동
 <br>
 
 ### 스크립트 언어: Jython
-당초 Groovy로 스크립트를 작성했으나, 이 nGrinder 도커 이미지(3.5.8) 조합에서 다음 문제를 연달아 겪었다.
+초기에 Groovy로 스크립트를 작성했으나, 이 nGrinder 도커 이미지(3.5.8) 조합에서 다음 문제를 연달아 겪었다.
 
 - `HTTPResponse`/`@BeforeProcess`/`@Before`/`@Test`의 정확한 import 경로가 필요했음 (공식 예제와 실제 필요한 import가 다름)
 - import를 다 맞춰도 `"Test class can only have one constructor"`라는 JUnit4 러너 자체의 버그로 Groovy 스크립트가 끝내 정상 동작하지 않음
@@ -250,7 +250,7 @@ nGrinder 실험이 스크립트 언어(Groovy → Jython 전환) 문제였다면
 | MySQL | SPATIAL (POINT) | **4분 2초** |
 | MongoDB | 2dsphere | 6.6초 |
 
-MySQL은 PostgreSQL보다 인덱스 생성이 **약 20배** 느렸다. 공식 문서 기준으로 원인도 확인했다: MySQL은 일반 B-tree 인덱스에는 정렬 기반 고속 빌드(sorted index build)를 지원하지만, **공간(SPATIAL) 인덱스에는 이 최적화가 적용되지 않는다.**
+MySQL은 PostgreSQL보다 인덱스 생성이 **약 20배** 느렸다. 공식 문서 기준으로 원인도 확인했다. MySQL은 일반 B-tree 인덱스에는 정렬 기반 고속 빌드(sorted index build)를 지원하지만, **공간(SPATIAL) 인덱스에는 이 최적화가 적용되지 않는다.**
 
 > "Sorted index builds are not supported for spatial indexes."
 > — [MySQL 8.0 Reference Manual: Sorted Index Builds](https://dev.mysql.com/doc/refman/8.0/en/sorted-index-builds.html)
@@ -260,7 +260,6 @@ MySQL은 PostgreSQL보다 인덱스 생성이 **약 20배** 느렸다. 공식 �
 <br>
 
 ### 쿼리 작성 난이도 차이
-
 - **PostgreSQL**: `ST_DWithin(geog, point, radius)` 한 줄로 인덱스 활용 + 정확한 거리 계산이 동시에 처리됨.
 - **MySQL**: 거리 계산 함수(`ST_Distance_Sphere`)가 공간 인덱스를 전혀 지원하지 않아, `MBRContains`로 bounding box를 먼저 좁힌 뒤 정확한 거리로 재필터링하는 **2단계 쿼리**를 직접 구현해야 했다.
 
@@ -311,7 +310,7 @@ DB 선택과는 별개로, "MySQL(원본) + MongoDB(조회용)" 조합을 썼을
 
 > 우리 서비스가 실제로 필요한 건 반경(radius) 검색뿐이다. 이 쿼리 기준으로 PostgreSQL이 모든 데이터 규모에서 가장 빠르고, 쿼리도 가장 단순하며, 인덱스 생성·재생성 비용도 가장 낮다. bbox(지도 화면 연동 검색)는 현재 로드맵에 없고, 설령 나중에 필요해져도 그때 가서 MySQL의 근소한 우위를 재검토하면 된다.
 >
-> 정확도(지구 곡률 반영)와 계산 비용(평면 근사)이라는 두 DB의 근본적인 철학 차이가, 데이터 규모가 커질수록 실측 결과로 드러났다. 이걸 공식 문서 근거와 함께 팀 코치에게도 설명할 수 있었다.
+> 정확도(지구 곡률 반영)와 계산 비용(평면 근사)이라는 두 DB의 근본적인 철학 차이가, 데이터 규모가 커질수록 실측 결과로 드러났다. 이걸 공식 문서 근거와 함께 담당 코치에게도 설명할 수 있었다. 또한 [PostgreSQL의 커뮤니티](https://stackoverflow.com/questions/tagged/postgresql) 크기가 방대하기에, 문제가 발생했을 때 해결 방안을 서치할 수 있다는 이점이 있었다.
 
 <br>
 
@@ -319,7 +318,6 @@ DB 선택과는 별개로, "MySQL(원본) + MongoDB(조회용)" 조합을 썼을
 ---
 
 ### 관찰한 사실
-
 - 최초 측정 시 PostgreSQL·MySQL 모두 인덱스를 만들었음에도 쿼리가 인덱스를 타지 않는 문제를 발견했다.
   - PostgreSQL: 원시 `latitude`/`longitude` 컬럼으로 즉석 계산하면 GIST 인덱스를 안 타고, 인덱스가 걸린 `geography` 컬럼을 **직접** 참조해야 함
   - MySQL: `ST_Contains`가 아니라 **`MBRContains`**를 써야 옵티마이저가 공간 인덱스를 선택함
@@ -330,7 +328,6 @@ DB 선택과는 별개로, "MySQL(원본) + MongoDB(조회용)" 조합을 썼을
 <br>
 
 ### 적용 전후
-
 | 구분 | 적용 전 | 적용 후 |
 |---|---|---|
 | DB 선택 근거 | "커뮤니티가 크다" 등 정성적 판단 | 100/1만/100만 건 규모별 실측 데이터 |
