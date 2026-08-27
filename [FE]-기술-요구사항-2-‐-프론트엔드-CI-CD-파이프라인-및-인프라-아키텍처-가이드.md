@@ -170,6 +170,6 @@ Nginx가 바라보는 current라는 바로가기가 이전 폴더에서 새로 �
    * 코드 검증 (`ESLint`, `Prettier`, `TypeScript type check`)
    * 프로덕션 빌드 (`pnpm run build` -> 정적 파일 생성)
 3. **[CD: GitHub Actions]**
-   * SSH/SCP를 통해 빌드된 결과물(디렉터리)을 AWS EC2(DEV) 서버로 안전하게 전송.
+   * 빌드된 결과물(디렉터리)을 AWS EC2(DEV) 서버로 안전하게 전송.
 4. **[Hosting: Nginx]**
    * `https://dev.gachigacha.kro.kr` 로 접속하는 사용자에게 전송된 최신 정적 파일을 렌더링.
