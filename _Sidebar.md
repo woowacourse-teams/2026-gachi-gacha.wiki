@@ -15,6 +15,7 @@
 - [[FE] 개발 환경](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BFE%5D-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD)
 - [[FE] 기술 요구사항 1 - PostHog 사용기](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BFE%5D-기술-요구사항-1-%E2%80%90-Post-Hog-사용기)
 - [[FE] 기술 요구사항 2 - CI/CD 파이프라인 및 인프라 아키텍처 가이드](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-2-%E2%80%90-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EB%B0%8F-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
+- [[FE] 기술 요구사항 3 ‐ development production 빌드 및 배포 환경 분리](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-3-%E2%80%90-development---production-%EB%B9%8C%EB%93%9C-%EB%B0%8F-%EB%B0%B0%ED%8F%AC-%ED%99%98%EA%B2%BD-%EB%B6%84%EB%A6%AC)
 
 ## ⚙️ Backend
 - [[BE] 기술 스택](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
