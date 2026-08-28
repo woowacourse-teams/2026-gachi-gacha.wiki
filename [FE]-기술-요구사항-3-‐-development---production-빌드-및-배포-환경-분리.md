@@ -45,14 +45,10 @@
 
 GitHub Actions를 활용하되, 보안 위협을 방지하기 위해 검증(CI)과 배포(CD)의 실행 주체를 분리
 
-**4.1. Self-hosted Runner**
+**Self-hosted Runner**
 - GitHub에서 서버 방화벽을 뚫고 코드를 밀어 넣는 방식인 `SSH/SCP`은 AWS 접근 키 노출 위험이 존재.
 EC2 서버 내부에 설치된 Runner가 깃허브로 나가서 결과물을 pull해오는 **Self-hosted Runner** 방식을 채택.
 DEV 서버와 PROD 서버에는 각각 분리된 런너 라벨(`frontend-dev`, `frontend-prod`)이 부여되어 환경 간 배포가 교차되지 않음.
-
-**4.2. PR 검증과 배포의 분리**
-* **검증 (CI):** 외부에서 들어온 알 수 없는 코드를 서버에서 실행하면 해킹당할 위험 존재. 따라서 PR 검증(Lint, Type Check, Build)은 깃허브가 제공하는 일회용 가상 서버(**GitHub-hosted Runner**)에서만 실행.
-* **배포 (CD):** 검증과 코드 리뷰가 끝나고 보호된 브랜치(`frontend-dev`, `main`)로 머지된 코드만 EC2 내부의 **Self-hosted Runner**가 다운로드하여 배포함.
 
 ## 5. 무중단 배포 및 Nginx 네트워크 환경 설정
 
