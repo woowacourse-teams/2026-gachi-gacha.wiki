@@ -43,8 +43,6 @@
 
 ## 4. 환경별 CI/CD 파이프라인 구성
 
-GitHub Actions를 활용하되, 보안 위협을 방지하기 위해 검증(CI)과 배포(CD)의 실행 주체를 분리
-
 **Self-hosted Runner**
 - GitHub에서 서버 방화벽을 뚫고 코드를 밀어 넣는 방식인 `SSH/SCP`은 AWS 접근 키 노출 위험이 존재.
 EC2 서버 내부에 설치된 Runner가 깃허브로 나가서 결과물을 pull해오는 **Self-hosted Runner** 방식을 채택.
