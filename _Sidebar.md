@@ -8,7 +8,7 @@
 - [[공통] Git 컨벤션](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-Git-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [[공통] 코드 리뷰 프로세스](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EC%BD%94%EB%93%9C-%EB%A6%AC%EB%B7%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4)
 - [[공통] 레벨3 가설 검증 대시보드](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EB%A0%88%EB%B2%A83-%EA%B0%80%EC%84%A4-%EA%B2%80%EC%A6%9D-%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C)
-- [[공통] 레벨4 스프린트1 - 가설 검증 대시보드](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EB%A0%88%EB%B2%A84-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-1-%E2%80%90-%EA%B0%80%EC%84%A4-%EA%B2%80%EC%A6%9D-%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C)
+- [[공통] 레벨4 스프린트1 - 가설 검증 기록](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EB%A0%88%EB%B2%A84-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-1-%E2%80%90-%EA%B0%80%EC%84%A4-%EA%B2%80%EC%A6%9D-%EA%B8%B0%EB%A1%9D)
 - [[공통] 레벨4 스프린트1 - 유저 데이터 리포트](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EB%A0%88%EB%B2%A84-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-1-%E2%80%90-%EC%9C%A0%EC%A0%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%8F%AC%ED%8A%B8)
 
 ## 🎨 Frontend
