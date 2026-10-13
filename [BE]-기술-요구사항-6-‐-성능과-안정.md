@@ -31,8 +31,7 @@
  
 10/02~03에 기록된 약 2.1 RPS는 팀 내부에서 기능을 확인하며 생긴 트래픽이라 제외했습니다.
  
-<img width="1000" height="300" alt="스크린샷 2026-10-14 오전 2 50 40" src="https://github.com/user-attachments/assets/7762dda2-4c11-4de4-9a84-04b3a324b0c1" />
- 
+<img width="900" alt="스크린샷 2026-10-14 오전 2 50 40" src="https://github.com/user-attachments/assets/7762dda2-4c11-4de4-9a84-04b3a324b0c1" />
 부하는 13 RPS에서 멈추지 않고 **13 → 40 → 130 → 400 RPS**로 약 3배씩 올렸습니다. 서버가 어디까지 버티는지 모를 때는 배수로 올려야 적은 단계로 한계 구간을 찾을 수 있습니다.
  
 ### 시나리오
@@ -59,7 +58,6 @@
 - 단계마다 30초 동안 목표 RPS까지 올린 뒤 4분 30초 유지
 - 통과 기준: **p95 500ms 미만, 5xx 1% 미만**
   - p95는 전체 요청을 응답 시간 순으로 세웠을 때 95%째 요청의 응답 시간입니다. 대부분의 사용자가 겪는 최악의 경우에 가깝습니다.
-
 | 환경 | 값 |
 |---|---|
 | 앱 서버 | EC2 t4g.small (vCPU 2, 메모리 2GiB), JVM 힙 128~384MB |
@@ -87,12 +85,10 @@
  
 첫 신호는 130 RPS에서 왔습니다. 다른 지표는 모두 여유가 있었는데 커넥션 획득 대기 시간만 1ms에서 175ms로 늘어 주의선(10ms)을 넘었습니다.
  
-<img width="1000" height="400" alt="image-2" src="https://github.com/user-attachments/assets/3d4de2fc-198d-4ad9-bc15-01c463d8b1a5" />
- 
+<img width="900" alt="image-2" src="https://github.com/user-attachments/assets/3d4de2fc-198d-4ad9-bc15-01c463d8b1a5" />
 400 RPS에서는 커넥션 10개가 모두 사용 중이었고, 커넥션을 기다리는 요청이 약 190건으로 부하 내내 유지됐습니다. 같은 시간 PostgreSQL CPU는 31%에 머물렀습니다. DB가 느린 게 아니라 DB로 가는 연결이 모자랐던 것입니다.
  
-<img width="1000" height="400" alt="image-1" src="https://github.com/user-attachments/assets/706ef796-44df-4ced-b6b4-024a69ef0ae5" />
-
+<img width="900" alt="image-1" src="https://github.com/user-attachments/assets/706ef796-44df-4ced-b6b4-024a69ef0ae5" />
 API별 p95도 종류와 상관없이 1.69~1.73s로 거의 같았습니다. 특정 API가 느렸다면 값이 달랐을 텐데, 모든 API가 같은 커넥션 대기열에 서 있었기 때문에 비슷하게 느려졌습니다.
  
 ### 커넥션 점유 시간
@@ -133,7 +129,6 @@ OSIV를 끄면 트랜잭션 밖에서 지연 로딩을 하던 코드가 `LazyIni
  
 1. **코드 분석**: 엔티티를 DTO로 바꾸는 코드가 모두 서비스의 `@Transactional` 안에 있는지 확인했습니다. 컨트롤러에서 엔티티를 직접 다루는 곳은 없었습니다.
 2. **로컬 실행**: OSIV를 끈 로컬 서버에서 조회 API 10개를 호출해 모두 200을 받았습니다.
-
 코드를 고치지 않고 설정만 바꿔도 되는 구조였습니다.
  
 ---
@@ -164,9 +159,8 @@ OSIV를 끄면 트랜잭션 밖에서 지연 로딩을 하던 코드가 `LazyIni
  
 | OSIV 켜짐 | OSIV 꺼짐 |
 |---|---|
-| <img width="1000" height="400" alt="image-1" src="https://github.com/user-attachments/assets/0cd4feaf-8acf-436c-8a58-1b2c0ba5b246" />
- | <img width="1000" height="400" alt="image-1" src="https://github.com/user-attachments/assets/e21ee423-d9b2-4307-a204-351358796fcc" /> |
-| <img width="1000" height="400" alt="image-2" src="https://github.com/user-attachments/assets/fc740869-0a3a-4ae1-875f-6ef11856377c" /> | <img width="1000" height="400" alt="image-2" src="https://github.com/user-attachments/assets/736cd6b0-1cbe-43a7-b21a-b20d0cc6e240" /> |
+| <img width="100%" alt="image-1" src="https://github.com/user-attachments/assets/0cd4feaf-8acf-436c-8a58-1b2c0ba5b246" /> | <img width="100%" alt="image-1" src="https://github.com/user-attachments/assets/e21ee423-d9b2-4307-a204-351358796fcc" /> |
+| <img width="100%" alt="image-2" src="https://github.com/user-attachments/assets/fc740869-0a3a-4ae1-875f-6ef11856377c" /> | <img width="100%" alt="image-2" src="https://github.com/user-attachments/assets/736cd6b0-1cbe-43a7-b21a-b20d0cc6e240" /> |
  
 커넥션 병목은 사라졌지만 처리량은 거의 그대로였고, 전체 p95는 오히려 나빠졌습니다. k6가 받은 데이터 양으로 계산해 보면 이유가 보입니다.
  
@@ -197,7 +191,7 @@ OSIV가 켜져 있을 때는 커넥션 10개가 큰 응답을 동시에 만드�
  
 | OSIV 켜짐 | OSIV 꺼짐 |
 |---|---|
-| <img width="1000" height="400" alt="image-3" src="https://github.com/user-attachments/assets/0b33064b-4b40-46e7-a2a4-5168bdda0784" /> | <img width="1000" height="400" alt="image-3" src="https://github.com/user-attachments/assets/360167e9-6793-4af3-9dea-c8b0ffa6546b" /> |
+| <img width="100%" alt="image-3" src="https://github.com/user-attachments/assets/0b33064b-4b40-46e7-a2a4-5168bdda0784" /> | <img width="100%" alt="image-3" src="https://github.com/user-attachments/assets/360167e9-6793-4af3-9dea-c8b0ffa6546b" /> |
  
 ### 카테고리 제외 시나리오
  
@@ -218,9 +212,7 @@ OSIV가 켜져 있을 때는 커넥션 10개가 큰 응답을 동시에 만드�
  
 | OSIV 켜짐 | OSIV 꺼짐 |
 |---|---|
-| <img width="1000" height="300" alt="스크린샷 2026-10-14 오전 2 59 17" src="https://github.com/user-attachments/assets/9348602f-9e74-4386-b538-dead3612ef07" /> | 
-<img width="1000" height="300" alt="스크린샷 2026-10-14 오전 2 59 39" src="https://github.com/user-attachments/assets/b91f22e4-384b-4ecd-a698-bc21a5bb3ba4" />
- |
+| <img width="100%" alt="스크린샷 2026-10-14 오전 2 59 17" src="https://github.com/user-attachments/assets/9348602f-9e74-4386-b538-dead3612ef07" /> | <img width="100%" alt="스크린샷 2026-10-14 오전 2 59 39" src="https://github.com/user-attachments/assets/b91f22e4-384b-4ecd-a698-bc21a5bb3ba4" /> |
  
 이 조건에서는 OSIV가 켜져 있어도 통과 기준을 지킵니다. 그래도 OSIV를 끄면 p99와 최대 응답 시간이 크게 줄었습니다. 커넥션을 짧게 잡으니 요청이 잠깐 몰릴 때 생기던 커넥션 대기가 사라졌습니다.
  
@@ -243,7 +235,6 @@ spring:
 - **p95가 나빠진 원인은 카테고리 응답 크기입니다.** 근본 해결책은 카테고리 개선이고, OSIV를 다시 켜는 것으로는 해결되지 않습니다.
 - **테스트 환경의 영향도 섞여 있습니다.** 이번에는 맥북 한 대(약 74Mbps)가 모든 응답을 받았지만, 실제 사용자는 각자 자기 회선으로 받습니다.
 - **카테고리 개선과 따로 반영해야 효과를 구분할 수 있습니다.** 두 변경을 한 번에 넣으면 어느 쪽 효과인지 알 수 없습니다.
-
 ### HikariCP·Tomcat 기본값 명시 ✅
  
 ```yaml
@@ -266,13 +257,11 @@ spring:
 - **풀을 늘려도 처리량은 오르지 않습니다.** 막힌 곳은 풀 크기가 아니라 점유 시간과 응답 크기였습니다. 커넥션을 오래 잡는 구조에서 풀만 늘리면 대기열의 위치만 바뀝니다.
 - **dev DB는 B2B와 공유합니다.** 풀을 늘리려면 PostgreSQL의 `max_connections`를 함께 따져야 하는데, 아직 그럴 근거가 없습니다.
 - **Tomcat 스레드도 병목이 아니었습니다.** 카테고리 제외 시나리오에서 CPU는 37~48%로 여유가 있었습니다. 큰 응답이 섞이면 스레드가 많을수록 힙 압박이 커진다는 것도 확인해서, 스레드를 늘릴 이유도 없었습니다.
-
 기본값과 같은데도 설정 파일에 적은 이유는 세 가지입니다.
  
 - **의도를 남깁니다.** 설정이 비어 있으면 몰라서 비워 둔 것인지, 측정하고 그대로 둔 것인지 알 수 없습니다. 근거는 설정 파일에 주석으로 함께 남겼습니다.
 - **기본값 변경에 영향받지 않습니다.** Spring Boot나 HikariCP를 업그레이드해 기본값이 바뀌어도 우리 설정은 그대로입니다.
 - **장애 대응 때 바로 찾을 수 있습니다.** 대시보드 커넥션 풀 패널의 최대치 점선(10)이 어디서 왔는지 설정 파일에서 바로 확인할 수 있습니다.
-
 ### 회귀 테스트 추가 ✅
  
 OSIV를 끈 상태에서 누군가 컨트롤러에서 지연 로딩을 하는 코드를 추가하면 운영에서 500 에러가 납니다. 이를 CI 단계에서 막기 위해 테스트를 추가했습니다.
@@ -286,7 +275,6 @@ OSIV를 끈 상태에서 누군가 컨트롤러에서 지연 로딩을 하는 �
   3. 지연 로딩되는 값까지 응답에 담기는지 (게시글 작성자·카테고리, 가챠 카테고리, 채팅방 상대 회원·게시글)
 - 조회 API를 새로 만들면 해당 컨트롤러의 `@Nested` 그룹에 테스트를 함께 추가합니다.
 - CI 실행 결과: (GitHub Actions 링크)
-
 ### 카테고리 개선은 스프린트 3으로 ⏭️
  
 카테고리가 마지막 병목이라는 것은 확인했지만, 이번 스프린트에는 고치지 않기로 했습니다.
@@ -342,4 +330,3 @@ SKIP=categories ./run.sh 260 nocat      # 카테고리 제외 시나리오
 **주의**
 - `run.sh`는 dev 주소가 아니면 실행하지 않고, 토큰 남은 시간이 8분 미만이면 시작하지 않습니다.
 - **prod에는 절대 부하를 걸지 않습니다.**
- 
