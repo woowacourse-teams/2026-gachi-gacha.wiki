@@ -37,3 +37,5 @@
 - [[BE] 기술 요구사항 5 ‐ 운영 관찰과 대응](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-5-%E2%80%90-%EC%9A%B4%EC%98%81-%EA%B4%80%EC%B0%B0%EA%B3%BC-%EB%8C%80%EC%9D%91)
 - [[BE] 기술 요구사항 6 - 성능과 안정](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-6-%E2%80%90-%EC%84%B1%EB%8A%A5%EA%B3%BC-%EC%95%88%EC%A0%95)
 - [[BE] 기술 요구사항 7 ‐ 인증 인가와 보안](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-7-%E2%80%90-%EC%9D%B8%EC%A6%9D-%EC%9D%B8%EA%B0%80%EC%99%80-%EB%B3%B4%EC%95%88)
+- [[BE] 기술 요구사항 8 ‐ 데이터 백업과 복구](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-8-%E2%80%90-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B0%B1%EC%97%85%EA%B3%BC-%EB%B3%B5%EA%B5%AC)
+
