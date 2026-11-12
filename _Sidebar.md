@@ -16,7 +16,7 @@
 - [[공통] 레벨4 스프린트3 - 가설 검증 기록](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EB%A0%88%EB%B2%A84-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B83-%E2%80%90-%EA%B0%80%EC%84%A4-%EA%B2%80%EC%A6%9D-%EA%B8%B0%EB%A1%9D)
 - [[공통] 레벨4 스프린트3 - 유저 데이터 리포트](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EB%A0%88%EB%B2%A84-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B83-%E2%80%90-%EC%9C%A0%EC%A0%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%8F%AC%ED%8A%B8)
 - [[공통] 레벨4 스프린트3 - 소프트스킬 요구사항](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EB%A0%88%EB%B2%A84-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B83-%E2%80%90-%EC%86%8C%ED%94%84%ED%8A%B8%EC%8A%A4%ED%82%AC-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)
-- [[공통] 레벨4 스프린트4 - 가설 검증 기록]()
+- [[공통] 레벨4 스프린트4 - 가설 검증 기록](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EB%A0%88%EB%B2%A84-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B84-%E2%80%90-%EA%B0%80%EC%84%A4-%EA%B2%80%EC%A6%9D-%EA%B8%B0%EB%A1%9D)
 - [[공통] 레벨4 스프린트4 - 유저 데이터 리포트](https://github.com/woowacourse-teams/2026-gachi-gacha/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EB%A0%88%EB%B2%A84-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B84-%E2%80%90-%EC%9C%A0%EC%A0%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A6%AC%ED%8F%AC%ED%8A%B8)
 
 ## 🎨 Frontend
